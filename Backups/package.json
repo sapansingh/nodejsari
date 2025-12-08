@@ -1,0 +1,26 @@
+{
+  "name": "call-center-mysql",
+  "version": "1.0.0",
+  "description": "MySQL-based Call Center with ARI",
+  "main": "call-center-mysql.js",
+  "dependencies": {
+    "ari-client": "^2.2.0",
+    "bcrypt": "^5.1.0",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.15.3",
+    "ws": "^8.13.0"
+  },
+  "scripts": {
+    "start": "node call-center-mysql.js",
+    "dev": "nodemon call-center-mysql.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
