@@ -52,13 +52,13 @@ module.exports = {
     // Dial first free agent immediately
     const agent = agents[0];
     await updateAgentStatus(agent.extension, "RINGING");
-
+let processes=process[0].queue_assigned_process;
+console.log("this priocess:-"+processes);
     const originate = await originateToAgent(
       client,
       agent.extension,
       APP_NAME,
-      `agent,${queueName},${channel.id},${channel.name},${agent.extension}`,
-      channel.caller.number
+      `agent,${queueName},${channel.id},${channel.name},${agent.extension},${processes}`,channel.caller.number
     );
 
     // Update bidirectional maps

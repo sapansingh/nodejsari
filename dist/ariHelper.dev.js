@@ -42,7 +42,7 @@ function originateToAgent(client, agentEndpoint, app) {
           throw new Error("App name is required");
 
         case 9:
-          console.log(appArgs + app + agentEndpoint);
+          console.log(appArgs);
           return _context.abrupt("return", client.channels.originate({
             endpoint: "PJSIP/".concat(agentEndpoint),
             app: app,

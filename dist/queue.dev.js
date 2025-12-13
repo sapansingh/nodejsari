@@ -35,7 +35,7 @@ module.exports = {
   agentDialMap: agentDialMap,
   agentToCallerMap: agentToCallerMap,
   dialQueueMembers: function dialQueueMembers(queueName, client, channel, CDR) {
-    var _ref, _ref2, agents, _ref3, _ref4, process, agent, originate;
+    var _ref, _ref2, agents, _ref3, _ref4, process, agent, processes, originate;
 
     return regeneratorRuntime.async(function dialQueueMembers$(_context) {
       while (1) {
@@ -89,10 +89,12 @@ module.exports = {
             return regeneratorRuntime.awrap(updateAgentStatus(agent.extension, "RINGING"));
 
           case 21:
-            _context.next = 23;
-            return regeneratorRuntime.awrap(originateToAgent(client, agent.extension, APP_NAME, "agent,".concat(queueName, ",").concat(channel.id, ",").concat(channel.name, ",").concat(agent.extension), channel.caller.number));
+            processes = process[0].queue_assigned_process;
+            console.log("this priocess:-" + processes);
+            _context.next = 25;
+            return regeneratorRuntime.awrap(originateToAgent(client, agent.extension, APP_NAME, "agent,".concat(queueName, ",").concat(channel.id, ",").concat(channel.name, ",").concat(agent.extension, ",").concat(processes), channel.caller.number));
 
-          case 23:
+          case 25:
             originate = _context.sent;
             // Update bidirectional maps
             agentDialMap[channel.id] = agentDialMap[channel.id] || [];
@@ -100,7 +102,7 @@ module.exports = {
             agentToCallerMap[originate.id] = channel.id;
             CDR.endNode("queue");
 
-          case 28:
+          case 30:
           case "end":
             return _context.stop();
         }
