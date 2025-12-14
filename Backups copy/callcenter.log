@@ -1,0 +1,478 @@
+[2025-12-13T09:52:51.153Z] 🚀 ARI System RUNNING
+[2025-12-13T09:53:13.136Z] 🆕 Incoming Caller 1765619597.295
+[2025-12-13T09:53:13.145Z] Starting IVR: secondivr
+[2025-12-13T09:53:13.150Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T09:53:13.151Z] Playing IVR audio 1/2: emri
+[2025-12-13T09:53:16.186Z] DTMF received during IVR: 1
+[2025-12-13T09:53:16.190Z] Playback stopped successfully
+[2025-12-13T09:53:16.298Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T09:53:16.301Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T09:53:16.315Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T09:53:17.056Z] ☎ Agent Leg Start: 1234567 for Caller 1765619597.295
+[2025-12-13T09:53:17.060Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T09:53:17.064Z] 🔔 HangupRequest 1765619597.295 ext=1234567
+[2025-12-13T09:53:17.064Z] 📴 Caller 1765619597.295 hung up while waiting
+[2025-12-13T09:53:17.066Z] Caller End 1765619597.295: unknown
+[2025-12-13T09:53:17.075Z] 🔔 HangupRequest 1765619600.296 ext=6001
+[2025-12-13T09:53:17.076Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T09:53:17.077Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T09:53:17.081Z] 🗑 Caller removed from waiting
+[2025-12-13T09:54:52.799Z] 🆕 Incoming Caller 1765619696.299
+[2025-12-13T09:54:52.807Z] Starting IVR: secondivr
+[2025-12-13T09:54:52.813Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T09:54:52.813Z] Playing IVR audio 1/2: emri
+[2025-12-13T09:54:55.393Z] DTMF received during IVR: 1
+[2025-12-13T09:54:55.396Z] Playback stopped successfully
+[2025-12-13T09:54:55.502Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T09:54:55.506Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T09:54:55.524Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T09:55:06.861Z] ☎ Agent Leg Start: 1765619696299 for Caller 1765619696.299
+[2025-12-13T09:55:06.863Z] ❌ Agent 1765619696299 did NOT answer → hanging up caller
+[2025-12-13T09:55:06.867Z] 🔔 HangupRequest 1765619696.299 ext=1234567
+[2025-12-13T09:55:06.868Z] 📴 Caller 1765619696.299 hung up while waiting
+[2025-12-13T09:55:06.869Z] Caller End 1765619696.299: unknown
+[2025-12-13T09:55:44.472Z] 🚀 ARI System RUNNING
+[2025-12-13T09:55:48.051Z] 🆕 Incoming Caller 1765619751.302
+[2025-12-13T09:55:48.084Z] Starting IVR: secondivr
+[2025-12-13T09:55:48.089Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T09:55:48.089Z] Playing IVR audio 1/2: emri
+[2025-12-13T09:55:50.473Z] DTMF received during IVR: 1
+[2025-12-13T09:55:50.477Z] Playback stopped successfully
+[2025-12-13T09:55:50.570Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T09:55:50.573Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T09:55:50.589Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T09:55:55.321Z] 🔔 HangupRequest 1765619710.300 ext=6001
+[2025-12-13T09:55:55.322Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T09:55:55.322Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T09:55:56.535Z] ☎ Agent Leg Start: 1234567 for Caller 1765619751.302
+[2025-12-13T09:55:56.542Z] Agent 1234567 answered
+[2025-12-13T09:55:56.556Z] 🎛 Created private bridge E_visit
+[2025-12-13T09:55:56.570Z] ➕ Caller 1765619751.302 and Agent 1234567 added to bridge E_visit
+[2025-12-13T09:55:59.303Z] 🔔 HangupRequest 1765619754.303 ext=6001
+[2025-12-13T09:55:59.303Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T09:55:59.304Z] 📴 Killing caller 1765619751.302 (per Option A)
+[2025-12-13T09:55:59.309Z] 🔔 HangupRequest 1765619751.302 ext=1234567
+[2025-12-13T09:55:59.310Z] ⚠ Agent 1234567 hung up while ringing
+[2025-12-13T09:55:59.310Z] 🔻 Hangup inside bridge E_visit
+[2025-12-13T09:55:59.313Z] Caller End 1765619751.302: unknown
+[2025-12-13T09:55:59.315Z] 🔻 Hangup inside bridge E_visit
+[2025-12-13T09:55:59.320Z] 🔚 Agent 1234567 WRAPUP
+[2025-12-13T09:55:59.323Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:12:01.606Z] 🚀 ARI System RUNNING
+[2025-12-13T10:12:11.725Z] 🆕 Incoming Caller 1765620735.307
+[2025-12-13T10:12:11.735Z] Starting IVR: secondivr
+[2025-12-13T10:12:11.739Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:12:11.740Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:12:15.003Z] DTMF received during IVR: 1
+[2025-12-13T10:12:15.005Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:12:15.006Z] Playback stopped successfully
+[2025-12-13T10:12:15.008Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:12:15.030Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:12:37.487Z] ☎ Agent Leg Start: 1765620735307 for Caller 1765620735.307
+[2025-12-13T10:12:37.490Z] ❌ Agent 1765620735307 did NOT answer → hanging up caller
+[2025-12-13T10:12:37.497Z] 🔔 HangupRequest 1765620735.307 ext=1234567
+[2025-12-13T10:12:37.498Z] 📴 Caller 1765620735.307 hung up while waiting
+[2025-12-13T10:12:37.500Z] Caller End 1765620735.307: unknown
+[2025-12-13T10:12:50.757Z] 🔔 HangupRequest 1765620760.308 ext=6001
+[2025-12-13T10:12:50.758Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:12:50.759Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:12:55.724Z] 🆕 Incoming Caller 1765620779.311
+[2025-12-13T10:12:55.732Z] Starting IVR: secondivr
+[2025-12-13T10:12:55.734Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:12:55.735Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:12:58.109Z] DTMF received during IVR: 1
+[2025-12-13T10:12:58.111Z] Playback stopped successfully
+[2025-12-13T10:12:58.197Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:12:58.200Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:12:58.214Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:12:58.732Z] ☎ Agent Leg Start: 1234567 for Caller 1765620779.311
+[2025-12-13T10:12:58.734Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:12:58.739Z] 🔔 HangupRequest 1765620779.311 ext=1234567
+[2025-12-13T10:12:58.739Z] 📴 Caller 1765620779.311 hung up while waiting
+[2025-12-13T10:12:58.741Z] Caller End 1765620779.311: unknown
+[2025-12-13T10:12:58.745Z] 🔔 HangupRequest 1765620782.312 ext=6001
+[2025-12-13T10:12:58.746Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:12:58.746Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:12:58.751Z] 🗑 Caller removed from waiting
+[2025-12-13T10:14:20.766Z] 🚀 ARI System RUNNING
+[2025-12-13T10:14:23.477Z] 🆕 Incoming Caller 1765620867.315
+[2025-12-13T10:14:23.509Z] Starting IVR: secondivr
+[2025-12-13T10:14:23.515Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:14:23.515Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:14:24.359Z] 🔔 HangupRequest 1765620867.315 ext=1234567
+[2025-12-13T10:14:24.360Z] 📴 Caller 1765620867.315 hung up while waiting
+[2025-12-13T10:14:24.362Z] Caller End 1765620867.315: unknown
+[2025-12-13T10:14:28.440Z] 🆕 Incoming Caller 1765620872.317
+[2025-12-13T10:14:28.448Z] Starting IVR: secondivr
+[2025-12-13T10:14:28.454Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:14:28.454Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:14:31.804Z] DTMF received during IVR: 1
+[2025-12-13T10:14:31.807Z] Playback stopped successfully
+[2025-12-13T10:14:31.935Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:14:31.938Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:14:31.958Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:14:33.763Z] Playing IVR audio 2/2: emri
+[2025-12-13T10:14:33.766Z] Incoming error: {"message":"Channel not found"}
+[2025-12-13T10:14:41.332Z] ☎ Agent Leg Start: 1765620872317 for Caller 1765620872.317
+[2025-12-13T10:14:41.335Z] ❌ Agent 1765620872317 did NOT answer → hanging up caller
+[2025-12-13T10:14:41.339Z] 🔔 HangupRequest 1765620872.317 ext=1234567
+[2025-12-13T10:14:41.340Z] 📴 Caller 1765620872.317 hung up while waiting
+[2025-12-13T10:14:41.341Z] Caller End 1765620872.317: unknown
+[2025-12-13T10:14:48.470Z] 🔔 HangupRequest 1765620884.318 ext=6001
+[2025-12-13T10:14:48.471Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:14:48.471Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:14:51.344Z] 🆕 Incoming Caller 1765620895.321
+[2025-12-13T10:14:51.351Z] Starting IVR: secondivr
+[2025-12-13T10:14:51.356Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:14:51.357Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:15:00.081Z] DTMF received during IVR: 1
+[2025-12-13T10:15:00.083Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:15:00.085Z] Playback stopped successfully
+[2025-12-13T10:15:00.086Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:15:00.106Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:15:09.690Z] 🔔 HangupRequest 1765620895.321 ext=1234567
+[2025-12-13T10:15:09.690Z] 📴 Caller 1765620895.321 hung up while waiting
+[2025-12-13T10:15:09.692Z] Caller End 1765620895.321: unknown
+[2025-12-13T10:15:13.825Z] 🆕 Incoming Caller 1765620917.323
+[2025-12-13T10:15:13.830Z] Starting IVR: secondivr
+[2025-12-13T10:15:13.833Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:15:13.834Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:15:14.974Z] DTMF received during IVR: 1
+[2025-12-13T10:15:14.976Z] Playback stopped successfully
+[2025-12-13T10:15:15.048Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:15:15.052Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:15:15.066Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:15:15.580Z] ☎ Agent Leg Start: 1234567 for Caller 1765620917.323
+[2025-12-13T10:15:15.583Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:15:15.588Z] 🔔 HangupRequest 1765620917.323 ext=1234567
+[2025-12-13T10:15:15.589Z] 📴 Caller 1765620917.323 hung up while waiting
+[2025-12-13T10:15:15.590Z] Caller End 1765620917.323: unknown
+[2025-12-13T10:15:15.597Z] 🔔 HangupRequest 1765620918.324 ext=6001
+[2025-12-13T10:15:15.597Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:15:15.598Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:15:15.602Z] 🗑 Caller removed from waiting
+[2025-12-13T10:22:57.037Z] 🚀 ARI System RUNNING
+[2025-12-13T10:23:09.060Z] 🆕 Incoming Caller 1765621392.327
+[2025-12-13T10:23:09.073Z] Starting IVR: secondivr
+[2025-12-13T10:23:09.080Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:23:09.081Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:23:12.298Z] DTMF received during IVR: 1
+[2025-12-13T10:23:12.300Z] Playback stopped successfully
+[2025-12-13T10:23:12.367Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:23:12.390Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:23:12.406Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:23:13.225Z] ☎ Agent Leg Start: 1234567 for Caller 1765621392.327
+[2025-12-13T10:23:13.228Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:23:13.238Z] 🔔 HangupRequest 1765621392.327 ext=1234567
+[2025-12-13T10:23:13.238Z] 📴 Caller 1765621392.327 hung up while waiting
+[2025-12-13T10:23:13.241Z] Caller End 1765621392.327: unknown
+[2025-12-13T10:23:13.249Z] 🔔 HangupRequest 1765621396.328 ext=6001
+[2025-12-13T10:23:13.250Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:23:13.251Z] 📴 Killing caller 1765621392.327 (per Option A)
+[2025-12-13T10:23:13.257Z] 🗑 Caller removed from waiting
+[2025-12-13T10:23:13.267Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:26:51.013Z] 🚀 ARI System RUNNING
+[2025-12-13T10:27:11.733Z] 🆕 Incoming Caller 1765621635.331
+[2025-12-13T10:27:11.750Z] Starting IVR: secondivr
+[2025-12-13T10:27:11.772Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:27:11.773Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:27:22.046Z] Playing IVR audio 2/2: emri
+[2025-12-13T10:27:22.256Z] DTMF received during IVR: 1
+[2025-12-13T10:27:22.258Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:27:22.259Z] Playback stopped successfully
+[2025-12-13T10:27:22.260Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:27:22.276Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:27:22.800Z] ☎ Agent Leg Start: 1234567 for Caller 1765621635.331
+[2025-12-13T10:27:22.802Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:27:22.808Z] 🔔 HangupRequest 1765621635.331 ext=1234567
+[2025-12-13T10:27:22.809Z] 📴 Caller 1765621635.331 hung up while waiting
+[2025-12-13T10:27:22.813Z] Caller End 1765621635.331: unknown
+[2025-12-13T10:27:22.817Z] 🔔 HangupRequest 1765621646.332 ext=6001
+[2025-12-13T10:27:22.818Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:27:22.818Z] 📴 Killing caller 1765621635.331 (per Option A)
+[2025-12-13T10:27:22.825Z] 🗑 Caller removed from waiting
+[2025-12-13T10:27:22.828Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:30:55.484Z] 🚀 ARI System RUNNING
+[2025-12-13T10:31:04.400Z] 🆕 Incoming Caller 1765621868.335
+[2025-12-13T10:31:04.413Z] Starting IVR: secondivr
+[2025-12-13T10:31:04.423Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:31:04.423Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:31:06.743Z] DTMF received during IVR: 1
+[2025-12-13T10:31:06.745Z] Playback stopped successfully
+[2025-12-13T10:31:06.906Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:31:06.909Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:31:06.932Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:31:12.074Z] 🔔 HangupRequest 1765621868.335 ext=1234567
+[2025-12-13T10:31:12.075Z] 📴 Caller 1765621868.335 hung up while waiting
+[2025-12-13T10:31:12.077Z] Caller End 1765621868.335: unknown
+[2025-12-13T10:31:24.696Z] 🆕 Incoming Caller 1765621888.337
+[2025-12-13T10:31:24.704Z] Starting IVR: secondivr
+[2025-12-13T10:31:24.707Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:31:24.708Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:31:26.829Z] DTMF received during IVR: 1
+[2025-12-13T10:31:26.831Z] Playback stopped successfully
+[2025-12-13T10:31:26.961Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:31:26.965Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:31:26.978Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:31:27.497Z] ☎ Agent Leg Start: 1234567 for Caller 1765621888.337
+[2025-12-13T10:31:27.500Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:31:27.504Z] 🔔 HangupRequest 1765621888.337 ext=1234567
+[2025-12-13T10:31:27.505Z] 📴 Caller 1765621888.337 hung up while waiting
+[2025-12-13T10:31:27.506Z] Caller End 1765621888.337: unknown
+[2025-12-13T10:31:27.512Z] 🔔 HangupRequest 1765621890.338 ext=6001
+[2025-12-13T10:31:27.513Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:31:27.513Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:31:27.517Z] 🗑 Caller removed from waiting
+[2025-12-13T10:33:03.823Z] 🚀 ARI System RUNNING
+[2025-12-13T10:33:07.367Z] 🆕 Incoming Caller 1765621991.341
+[2025-12-13T10:33:07.410Z] Starting IVR: secondivr
+[2025-12-13T10:33:07.418Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:33:07.418Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:33:17.586Z] Playing IVR audio 2/2: emri
+[2025-12-13T10:33:27.561Z] DTMF received during IVR: 1
+[2025-12-13T10:33:27.565Z] Playback stopped successfully
+[2025-12-13T10:33:27.565Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:33:27.568Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:33:27.584Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:33:28.100Z] ☎ Agent Leg Start: 1234567 for Caller 1765621991.341
+[2025-12-13T10:33:28.104Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:33:28.110Z] 🔔 HangupRequest 1765621991.341 ext=1234567
+[2025-12-13T10:33:28.111Z] 📴 Caller 1765621991.341 hung up while waiting
+[2025-12-13T10:33:28.112Z] Caller End 1765621991.341: unknown
+[2025-12-13T10:33:28.116Z] 🔔 HangupRequest 1765622011.342 ext=6001
+[2025-12-13T10:33:28.117Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:33:28.118Z] 📴 Killing caller 1765621991.341 (per Option A)
+[2025-12-13T10:33:28.124Z] 🗑 Caller removed from waiting
+[2025-12-13T10:33:28.130Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:34:37.104Z] 🚀 ARI System RUNNING
+[2025-12-13T10:34:40.493Z] 🆕 Incoming Caller 1765622084.345
+[2025-12-13T10:34:40.525Z] Starting IVR: secondivr
+[2025-12-13T10:34:40.529Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:34:40.529Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:34:48.343Z] DTMF received during IVR: 1
+[2025-12-13T10:34:48.348Z] Playback stopped successfully
+[2025-12-13T10:34:48.415Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:34:48.421Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:34:48.438Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:34:48.952Z] ☎ Agent Leg Start: 1234567 for Caller 1765622084.345
+[2025-12-13T10:34:48.955Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:34:48.961Z] 🔔 HangupRequest 1765622084.345 ext=1234567
+[2025-12-13T10:34:48.962Z] 📴 Caller 1765622084.345 hung up while waiting
+[2025-12-13T10:34:48.964Z] Caller End 1765622084.345: unknown
+[2025-12-13T10:34:48.974Z] 🔔 HangupRequest 1765622092.346 ext=6001
+[2025-12-13T10:34:48.975Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:34:48.975Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:34:48.980Z] 🗑 Caller removed from waiting
+[2025-12-13T10:35:31.130Z] 🚀 ARI System RUNNING
+[2025-12-13T10:35:34.220Z] 🆕 Incoming Caller 1765622138.349
+[2025-12-13T10:35:34.254Z] Starting IVR: secondivr
+[2025-12-13T10:35:34.258Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:35:34.258Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:35:38.885Z] DTMF received during IVR: 1
+[2025-12-13T10:35:38.888Z] Playback stopped successfully
+[2025-12-13T10:35:39.017Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:35:39.021Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:35:39.042Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:35:43.562Z] 🔔 HangupRequest 1765622138.349 ext=1234567
+[2025-12-13T10:35:43.563Z] 📴 Caller 1765622138.349 hung up while waiting
+[2025-12-13T10:35:43.565Z] Caller End 1765622138.349: unknown
+[2025-12-13T10:36:22.981Z] 🆕 Incoming Caller 1765622186.351
+[2025-12-13T10:36:22.988Z] Starting IVR: secondivr
+[2025-12-13T10:36:22.992Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:36:22.993Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:36:26.958Z] DTMF received during IVR: 1
+[2025-12-13T10:36:26.961Z] Playback stopped successfully
+[2025-12-13T10:36:27.157Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:36:27.159Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:36:27.167Z] Incoming error: processAgentLeg is not defined
+[2025-12-13T10:36:27.170Z] 🔔 HangupRequest 1765622186.351 ext=1234567
+[2025-12-13T10:36:27.170Z] 📴 Caller 1765622186.351 hung up while waiting
+[2025-12-13T10:36:27.171Z] Caller End 1765622186.351: unknown
+[2025-12-13T10:37:51.398Z] 🚀 ARI System RUNNING
+[2025-12-13T10:37:54.493Z] 🆕 Incoming Caller 1765622278.353
+[2025-12-13T10:37:54.526Z] Starting IVR: secondivr
+[2025-12-13T10:37:54.531Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:37:54.532Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:37:56.411Z] DTMF received during IVR: 1
+[2025-12-13T10:37:56.415Z] Playback stopped successfully
+[2025-12-13T10:37:56.591Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:37:56.594Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:37:56.614Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:37:59.119Z] 🔔 HangupRequest 1765622278.353 ext=1234567
+[2025-12-13T10:37:59.119Z] 📴 Caller 1765622278.353 hung up while waiting
+[2025-12-13T10:37:59.120Z] Caller End 1765622278.353: unknown
+[2025-12-13T10:50:06.777Z] 🚀 ARI System RUNNING
+[2025-12-13T10:50:16.720Z] 🆕 Incoming Caller 1765623020.355
+[2025-12-13T10:50:16.732Z] Starting IVR: secondivr
+[2025-12-13T10:50:16.737Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:50:16.738Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:50:18.839Z] DTMF received during IVR: 1
+[2025-12-13T10:50:18.841Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:50:18.842Z] Playback stopped successfully
+[2025-12-13T10:50:18.845Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:50:18.861Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:50:19.592Z] ☎ Agent Leg Start: 1234567 for Caller 1765623020.355
+[2025-12-13T10:50:19.595Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:50:19.600Z] 🔔 HangupRequest 1765623020.355 ext=1234567
+[2025-12-13T10:50:19.601Z] 📴 Caller 1765623020.355 hung up while waiting
+[2025-12-13T10:50:19.603Z] Caller End 1765623020.355: unknown
+[2025-12-13T10:50:19.610Z] 🔔 HangupRequest 1765623022.356 ext=6001
+[2025-12-13T10:50:19.611Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:50:19.612Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:50:19.618Z] 🗑 Caller removed from waiting
+[2025-12-13T10:53:32.241Z] 🆕 Incoming Caller 1765623216.359
+[2025-12-13T10:53:32.247Z] Starting IVR: secondivr
+[2025-12-13T10:53:32.251Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:53:32.251Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:53:35.993Z] DTMF received during IVR: 1
+[2025-12-13T10:53:35.996Z] Playback stopped successfully
+[2025-12-13T10:53:36.009Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:53:36.012Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:53:36.038Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:54:03.751Z] 🚀 ARI System RUNNING
+[2025-12-13T10:54:07.943Z] 🆕 Incoming Caller 1765623251.361
+[2025-12-13T10:54:07.976Z] Starting IVR: secondivr
+[2025-12-13T10:54:07.980Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T10:54:07.981Z] Playing IVR audio 1/2: emri
+[2025-12-13T10:54:10.571Z] DTMF received during IVR: 1
+[2025-12-13T10:54:10.574Z] Playback stopped successfully
+[2025-12-13T10:54:10.669Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T10:54:10.672Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T10:54:10.686Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T10:54:11.206Z] ☎ Agent Leg Start: 1234567 for Caller 1765623251.361
+[2025-12-13T10:54:11.208Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T10:54:11.214Z] 🔔 HangupRequest 1765623251.361 ext=1234567
+[2025-12-13T10:54:11.215Z] 📴 Caller 1765623251.361 hung up while waiting
+[2025-12-13T10:54:11.217Z] Caller End 1765623251.361: unknown
+[2025-12-13T10:54:11.224Z] 🔔 HangupRequest 1765623254.362 ext=6001
+[2025-12-13T10:54:11.225Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:54:11.226Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T10:54:11.228Z] 🗑 Caller removed from waiting
+[2025-12-13T10:54:11.231Z] 🔔 HangupRequest 1765623254.362 ext=6001
+[2025-12-13T10:54:11.232Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T10:54:11.233Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:09:16.544Z] 🚀 ARI System RUNNING
+[2025-12-13T11:09:25.323Z] 🆕 Incoming Caller 1765624169.365
+[2025-12-13T11:09:25.333Z] Starting IVR: secondivr
+[2025-12-13T11:09:25.337Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:09:25.338Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:09:35.714Z] Playing IVR audio 2/2: emri
+[2025-12-13T11:09:43.874Z] DTMF received during IVR: 1
+[2025-12-13T11:09:43.879Z] Playback stopped successfully
+[2025-12-13T11:09:43.919Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:09:43.923Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:09:43.940Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:09:44.680Z] ☎ Agent Leg Start: 1234567 for Caller 1765624169.365
+[2025-12-13T11:09:44.683Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T11:09:44.689Z] 🔔 HangupRequest 1765624169.365 ext=1234567
+[2025-12-13T11:09:44.690Z] 📴 Caller 1765624169.365 hung up while waiting
+[2025-12-13T11:09:44.691Z] Caller End 1765624169.365: unknown
+[2025-12-13T11:09:44.696Z] 🔔 HangupRequest 1765624187.366 ext=6001
+[2025-12-13T11:09:44.697Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T11:09:44.697Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:09:44.705Z] 🗑 Caller removed from waiting
+[2025-12-13T11:13:29.197Z] 🚀 ARI System RUNNING
+[2025-12-13T11:13:38.012Z] 🆕 Incoming Caller 1765624421.369
+[2025-12-13T11:13:38.021Z] Starting IVR: secondivr
+[2025-12-13T11:13:38.025Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:13:38.025Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:13:40.871Z] DTMF received during IVR: 1
+[2025-12-13T11:13:40.874Z] Playback stopped successfully
+[2025-12-13T11:13:40.892Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:13:40.895Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:13:40.934Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:14:24.836Z] ☎ Agent Leg Start: 1765624421369 for Caller 1765624421.369
+[2025-12-13T11:14:24.840Z] ❌ Agent 1765624421369 did NOT answer → hanging up caller
+[2025-12-13T11:14:24.846Z] 🔔 HangupRequest 1765624421.369 ext=1234567
+[2025-12-13T11:14:24.846Z] 📴 Caller 1765624421.369 hung up while waiting
+[2025-12-13T11:14:24.848Z] Caller End 1765624421.369: unknown
+[2025-12-13T11:14:37.791Z] 🆕 Incoming Caller 1765624481.372
+[2025-12-13T11:14:37.798Z] Starting IVR: secondivr
+[2025-12-13T11:14:37.806Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:14:37.806Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:14:39.812Z] 🔔 HangupRequest 1765624481.372 ext=1234567
+[2025-12-13T11:14:39.813Z] 📴 Caller 1765624481.372 hung up while waiting
+[2025-12-13T11:14:39.814Z] Caller End 1765624481.372: unknown
+[2025-12-13T11:14:42.421Z] 🆕 Incoming Caller 1765624486.374
+[2025-12-13T11:14:42.427Z] Starting IVR: secondivr
+[2025-12-13T11:14:42.430Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:14:42.430Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:14:44.671Z] DTMF received during IVR: 1
+[2025-12-13T11:14:44.673Z] Playback stopped successfully
+[2025-12-13T11:14:44.864Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:14:44.867Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:14:44.878Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:14:47.980Z] Playing IVR audio 2/2: emri
+[2025-12-13T11:14:47.983Z] Incoming error: {"message":"Channel not found"}
+[2025-12-13T11:14:49.007Z] 🔔 HangupRequest 1765624468.370 ext=6001
+[2025-12-13T11:14:49.007Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T11:14:49.008Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:14:50.417Z] ☎ Agent Leg Start: 1234567 for Caller 1765624486.374
+[2025-12-13T11:14:50.420Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T11:14:50.424Z] 🔔 HangupRequest 1765624486.374 ext=1234567
+[2025-12-13T11:14:50.425Z] 📴 Caller 1765624486.374 hung up while waiting
+[2025-12-13T11:14:50.426Z] Caller End 1765624486.374: unknown
+[2025-12-13T11:14:50.432Z] 🔔 HangupRequest 1765624488.375 ext=6001
+[2025-12-13T11:14:50.432Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T11:14:50.433Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:14:50.437Z] 🗑 Caller removed from waiting
+[2025-12-13T11:15:23.837Z] 🚀 ARI System RUNNING
+[2025-12-13T11:15:34.068Z] 🆕 Incoming Caller 1765624537.379
+[2025-12-13T11:15:34.080Z] Starting IVR: secondivr
+[2025-12-13T11:15:34.084Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:15:34.084Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:15:34.949Z] 🔔 HangupRequest 1765624537.379 ext=1234567
+[2025-12-13T11:15:34.949Z] 📴 Caller 1765624537.379 hung up while waiting
+[2025-12-13T11:15:34.951Z] Caller End 1765624537.379: unknown
+[2025-12-13T11:15:39.738Z] 🆕 Incoming Caller 1765624543.381
+[2025-12-13T11:15:39.746Z] Starting IVR: secondivr
+[2025-12-13T11:15:39.749Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:15:39.750Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:15:42.349Z] DTMF received during IVR: 1
+[2025-12-13T11:15:42.352Z] Playback stopped successfully
+[2025-12-13T11:15:42.398Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:15:42.401Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:15:42.416Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:15:42.932Z] ☎ Agent Leg Start: 1234567 for Caller 1765624543.381
+[2025-12-13T11:15:43.806Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T11:15:43.810Z] 🔔 HangupRequest 1765624543.381 ext=1234567
+[2025-12-13T11:15:43.811Z] 📴 Caller 1765624543.381 hung up while waiting
+[2025-12-13T11:15:43.813Z] Caller End 1765624543.381: unknown
+[2025-12-13T11:15:43.817Z] 🔔 HangupRequest 1765624546.382 ext=6001
+[2025-12-13T11:15:43.817Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T11:15:43.818Z] 📴 Killing caller 1765624543.381 (per Option A)
+[2025-12-13T11:15:43.824Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:15:43.827Z] 🗑 Caller removed from waiting
+[2025-12-13T11:15:45.041Z] Playing IVR audio 2/2: emri
+[2025-12-13T11:15:45.044Z] Incoming error: {"message":"Channel not found"}
+[2025-12-13T11:19:19.288Z] 🚀 ARI System RUNNING
+[2025-12-13T11:19:34.526Z] 🆕 Incoming Caller 1765624778.385
+[2025-12-13T11:19:34.537Z] Starting IVR: secondivr
+[2025-12-13T11:19:34.540Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:19:34.541Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:19:38.284Z] DTMF received during IVR: 1
+[2025-12-13T11:19:38.287Z] Playback stopped successfully
+[2025-12-13T11:19:38.413Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:19:38.416Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:19:38.437Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:19:41.394Z] 🔔 HangupRequest 1765624778.385 ext=1234567
+[2025-12-13T11:19:41.395Z] 📴 Caller 1765624778.385 hung up while waiting
+[2025-12-13T11:19:41.396Z] Caller End 1765624778.385: unknown
+[2025-12-13T11:19:57.819Z] 🆕 Incoming Caller 1765624801.387
+[2025-12-13T11:19:57.826Z] Starting IVR: secondivr
+[2025-12-13T11:19:57.831Z] IVR File: emri, Repeats: 2, Wait: 10s
+[2025-12-13T11:19:57.831Z] Playing IVR audio 1/2: emri
+[2025-12-13T11:20:00.358Z] DTMF received during IVR: 1
+[2025-12-13T11:20:00.360Z] Playback stopped successfully
+[2025-12-13T11:20:00.464Z] DTMF pressed: 1 → Fetching option
+[2025-12-13T11:20:00.467Z] IVR selection: 1 → Type: queue, Destination: E_visit
+[2025-12-13T11:20:00.484Z] IVR secondivr handling completed for DTMF: 1
+[2025-12-13T11:20:01.003Z] ☎ Agent Leg Start: 1234567 for Caller 1765624801.387
+[2025-12-13T11:20:01.007Z] ❌ Agent 1234567 did NOT answer → hanging up caller
+[2025-12-13T11:20:01.012Z] 🔔 HangupRequest 1765624801.387 ext=1234567
+[2025-12-13T11:20:01.012Z] 📴 Caller 1765624801.387 hung up while waiting
+[2025-12-13T11:20:01.014Z] Caller End 1765624801.387: unknown
+[2025-12-13T11:20:01.020Z] 🔔 HangupRequest 1765624804.388 ext=6001
+[2025-12-13T11:20:01.021Z] ⚠ Agent 6001 hung up while ringing
+[2025-12-13T11:20:01.021Z] 🔚 Agent 6001 WRAPUP
+[2025-12-13T11:20:01.024Z] 🗑 Caller removed from waiting
