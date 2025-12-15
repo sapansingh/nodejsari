@@ -6,7 +6,7 @@ async function originateToAgent(client, agentEndpoint, app, appArgs = null, call
   if (!client) throw new Error("ARI client is required");
   if (!agentEndpoint) throw new Error("Agent endpoint is required");
   if (!app) throw new Error("App name is required");
-console.log(appArgs);
+console.log(appArgs+app+agentEndpoint);
   return client.channels.originate({
     endpoint: `PJSIP/${agentEndpoint}`,
     app,

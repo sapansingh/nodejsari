@@ -1,117 +1,62 @@
-// --------------------------------------------------
-// queue.js — UPDATED (using agentLogService)
-// --------------------------------------------------
+ // queue.js
 const db = require("./database");
 const waitingQueue = require("./waitingQueue");
+const agentService = require("./agentService");
 const { APP_NAME } = require("./config");
 const { updateAgentStatus } = require("./agentStatus");
 const { originateToAgent } = require("./ariHelper");
-const agentLogService = require("./agentLogService");
 
-// ------------------------
-// Maps
-// ------------------------
-const agentDialMap = {};      // callerId → [agentChannelIds]
-const agentToCallerMap = {};  // agentChannelId → callerId
+const agentDialMap = {};
 
 module.exports = {
   agentDialMap,
-  agentToCallerMap,
 
-  // --------------------------------------------------
-  // Dial Queue Members
-  // --------------------------------------------------
   async dialQueueMembers(queueName, client, channel, CDR) {
     CDR.startNode("queue", queueName);
 
-    const callerId = channel.id;
-    const phone = channel.caller?.number || "";
-
-    // --------------------------------------------------
-    // Get queue process
-    // --------------------------------------------------
-    const [[queueRow]] = await db.query(
-      `SELECT queue_assigned_process FROM queues WHERE queue_name = ?`,
-      [queueName]
-    );
-    const process = queueRow?.queue_assigned_process || "";
-
-    // --------------------------------------------------
-    // Find free agents
-    // --------------------------------------------------
+    // Check for free agents
     const [agents] = await db.query(
-      `SELECT * FROM agent_status
-       WHERE FIND_IN_SET(?, REPLACE(assigned_queues, '-', ',')) 
-       AND status='IDLE'
-       ORDER BY priority ASC`,
+      `SELECT * FROM agent_status WHERE FIND_IN_SET(?, REPLACE(assigned_queues, '-', ',')) AND status='IDLE' ORDER BY priority ASC`,
       [queueName]
     );
 
-    // --------------------------------------------------
-    // NO AGENTS → WAITING
-    // --------------------------------------------------
+       const [process] = await db.query(
+        `SELECT queue_assigned_process FROM queues WHERE queue_name = ?`,
+        [queueName]
+      );
+
     if (!agents.length) {
-      console.log(`📥 No free agent → WAITING (${callerId})`);
-
-      // agent_log_buffer → WAITING
-      await agentLogService.insertWaitingLog({
-        queue_name: queueName,
-        phone_number: phone,
-        process,
-        call_uniqueid: callerId,
-        call_mode: "incoming",
-        server_ip: CDR.server_ip
-      });
-
-      // waiting bridge
+      console.log(`📥 No free agent → add caller to waiting queue/bridge`);
       await waitingQueue.addWaitingCall({
-        phone_number: phone,
-        process,
+        phone_number: channel.caller.number,
+        process: process[0].queue_assigned_process,
         queue_name: queueName,
         channel,
-        call_uniqueid: callerId,
+        call_uniqueid: channel.id,
         channel_name: channel.name,
         call_mode: "incoming",
         call_hit_referenceno: CDR.call_referenceno,
         server_ip: CDR.server_ip
-      }, channel, client);
+      },channel,client);
 
       CDR.traverse_path += ">WAIT";
       CDR.endNode("queue");
       return;
     }
 
-    // --------------------------------------------------
-    // AGENT AVAILABLE → RINGING
-    // --------------------------------------------------
+    // Dial first free agent immediately
     const agent = agents[0];
-    const agentExt = agent.extension;
+    await updateAgentStatus(agent.extension, "RINGING");
 
-    console.log(`📞 Dialing Agent ${agentExt} for ${callerId}`);
-
-    await updateAgentStatus(agentExt, "RINGING");
-
-    // agent_log_buffer → RINGING
-    await agentLogService.markRinging(callerId, agentExt);
-
-    // --------------------------------------------------
-    // ORIGINATE AGENT LEG
-    // --------------------------------------------------
     const originate = await originateToAgent(
       client,
-      agentExt,
+      agent.extension,
       APP_NAME,
-      `agent,${queueName},${callerId},${channel.name},${agentExt},${process}`,
-      phone
+      `agent,${queueName},${channel.id},${channel.name},${agent.extension}`,
+      channel.caller.number
     );
 
-    // --------------------------------------------------
-    // Track mappings
-    // --------------------------------------------------
-    agentDialMap[callerId] = agentDialMap[callerId] || [];
-    agentDialMap[callerId].push(originate.id);
-    agentToCallerMap[originate.id] = callerId;
-
+    agentDialMap[channel.id] = [originate.id];
     CDR.endNode("queue");
   }
 };

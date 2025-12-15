@@ -1,11 +1,9 @@
 // -----------------------------------------------------
-// app.js — CLEAN + STABLE + RECOVERY ENABLED
+// app.js — Fully Patched Version (Fixes Agent Ringing Issues)
 // -----------------------------------------------------
 
 const ari = require("ari-client");
 const db = require("./database");
-const fs = require("fs");
-const path = require("path");
 
 const { ARI_URL, ARI_USERNAME, ARI_PASSWORD, APP_NAME } = require("./config");
 
@@ -14,267 +12,358 @@ const queue = require("./queue");
 const ivr = require("./ivr");
 const routingFactory = require("./routing");
 const waitingQueue = require("./waitingQueue");
-const waitingQueueService = require("./waitingQueueService");
-const holdingBridgeService = require("./holdingBridge");
 const { updateAgentStatus } = require("./agentStatus");
-const { call_drop } = require("./call_drop");
-const recoveryService = require("./recoveryService");
+const waitingQueueService = require("./waitingQueueService");
+const fs = require("fs");
+const path = require("path");
 
 // -----------------------------------------------------
 // LOGGING
 // -----------------------------------------------------
-function log(msg) {
-  const line = `[${new Date().toISOString()}] ${msg}`;
-  console.log(line);
-  try { fs.appendFileSync(path.join(__dirname, "callcenter.log"), line + "\n"); } catch {}
-}
-
-// -----------------------------------------------------
-// ACTIVE CALLS & WAITING CALLERS
-// -----------------------------------------------------
-let activeCalls = {};    // bridgeId → { caller, agents, isWaiting }
-let waitingCallers = {}; // callerId → { time, number }
-
-// -----------------------------------------------------
-// HELPERS
-// -----------------------------------------------------
-function safeUpdateAgentWrapup(ext) {
-  setTimeout(() => updateAgentStatus(ext, "WRAPUP").catch(() => {}), 300);
-}
-
-async function safeHangup(client, channelId) {
+function log(message) {
+  const logLine = `[${new Date().toISOString()}] ${message}`;
+  console.log(logLine);
   try {
-    const ch = await client.channels.get({ channelId }).catch(() => null);
-    if (ch) await ch.hangup().catch(() => {});
-  } catch {}
-}
-
-// -----------------------------------------------------
-// PROCESS AGENT LEG
-// -----------------------------------------------------
-async function processAgentLeg(client, agentChan, bridgeId, callerId, exten, process) {
-  try {
-    const agentExt = agentChan.caller?.number || exten;
-    log(`☎ Agent Leg Start: ${agentExt} for Caller ${callerId}`);
-
-    // Answer agent
-    try {
-      await agentChan.answer();
-    
-    } catch {
-      log(`❌ Agent ${agentExt} did NOT answer → hangup caller`);
-      safeUpdateAgentWrapup(agentExt);
-      await safeHangup(client, callerId);
-      return;
-    }
-
-    await updateAgentStatus(agentExt, "ONCALL").catch(() => {});
-
-    // Get caller channel
-    const callerChan = await client.channels.get({ channelId: callerId }).catch(() => null);
-    if (!callerChan) {
-      log(`⚠ Caller ${callerId} disappeared before bridging`);
-      return;
-    }
-
-    // Remove from waiting queue
-    await waitingQueue.removeWaitingCallByUniqueId(callerId);
-
-    // Stop MOH if in holding bridge
-    if (holdingBridgeService.holdingBridges[bridgeId]) {
-      try { await callerChan.stopMoh(); log(`⏹ Stopped MOH for ${callerId}`); } catch {}
-      holdingBridgeService.removeChannel(bridgeId, callerId);
-    }
-
-    // Create bridge if missing
-    let bridge = holdingBridgeService.holdingBridges[bridgeId];
-    if (!bridge) {
-      bridge = client.Bridge();
-      await bridge.create({ type: "mixing" });
-      holdingBridgeService.holdingBridges[bridgeId] = bridge;
-      holdingBridgeService.bridgeChannels[bridgeId] = [];
-      log(`🎛 Created bridge ${bridgeId}`);
-    }
-
-    // Add caller & agent to bridge
-    await bridge.addChannel({ channel: callerChan.id });
-    await bridge.addChannel({ channel: agentChan.id });
-    log(`➕ Caller ${callerId} + Agent ${agentExt} added to bridge ${bridgeId}`);
-
-    // Track active call
-    activeCalls[bridgeId] = {
-      caller: callerId,
-      agents: [agentChan.id],
-      isWaiting: false
-    };
-    delete waitingCallers[callerId];
-
-    bridge.on("Destroyed", () => {
-      delete activeCalls[bridgeId];
-      holdingBridgeService.destroyBridge(bridgeId);
-      log(`🗑 Bridge ${bridgeId} destroyed`);
-    });
-
+    fs.appendFileSync(path.join(__dirname, "callcenter.log"), logLine + "\n");
   } catch (err) {
-    log(`Agent Leg Error: ${err.message}`);
+    console.error("Failed to write log:", err.message);
   }
 }
 
 // -----------------------------------------------------
-// HANDLE INCOMING CALL
+// ACTIVE CALLS (bridge-centric)
+// -----------------------------------------------------
+let activeCalls = {};
+
+function registerCall(bridgeId, callerId, agentIds = []) {
+  activeCalls[bridgeId] = { caller: callerId, agents: agentIds.slice(), isWaiting: true };
+}
+
+function addAgentToCall(bridgeId, agentId) {
+  if (!activeCalls[bridgeId]) return;
+  if (!activeCalls[bridgeId].agents.includes(agentId)) {
+    activeCalls[bridgeId].agents.push(agentId);
+  }
+  activeCalls[bridgeId].isWaiting = false;
+}
+
+// -----------------------------------------------------
+// Track callers BEFORE bridging
+// -----------------------------------------------------
+let waitingCallers = {}; // callerId → { inBridge, time, number }
+
+// -----------------------------------------------------
+// HANDLE AGENT LEG
+// -----------------------------------------------------
+async function handleAgentCall(client, agentChan, queueName, callerId, callRef, exten) {
+  try {
+    const agentExt = agentChan.caller?.number || null;
+    log(`Stasis agent leg: channel=${agentChan.id} ext=${agentExt} queue=${queueName} callerId=${callerId}`);
+
+    try {
+      await agentChan.answer();
+    } catch (e) {
+      log(`❌ Agent ${exten} did NOT answer the call`);
+      await updateAgentStatus(exten, "WRAPUP").catch(() => {});
+
+      // Hang up caller immediately
+      try {
+        const callerChan = await client.channels.get({ channelId: callerId }).catch(() => null);
+        if (callerChan) {
+          await callerChan.hangup().catch(() => {});
+          log(`📴 Caller ${callerId} hung up because agent did not answer`);
+        }
+      } catch {}
+
+      return;
+    }
+
+    log(`Agent channel ${agentChan.name} answered (ext=${exten})`);
+
+    if (exten) {
+      await updateAgentStatus(exten, "ONCALL").catch(() => {});
+      log(`📞 Agent ${exten} → ONCALL`);
+    }
+
+    const callerChan = await client.channels.get({ channelId: callerId }).catch(() => null);
+    if (!callerChan) {
+      log(`⚠ Caller channel ${callerId} not found — cannot bridge`);
+      return;
+    }
+
+    // Caller is now bridged
+    if (waitingCallers[callerId]) waitingCallers[callerId].inBridge = true;
+
+    const bridge = client.Bridge();
+    await bridge.create({ type: "mixing" });
+    await bridge.addChannel({ channel: callerChan.id }).catch(() => {});
+    await bridge.addChannel({ channel: agentChan.id }).catch(() => {});
+
+    registerCall(bridge.id, callerChan.id, [agentChan.id]);
+    log(`🎉 Bridge ${bridge.id} created: caller ${callerChan.id} <-> agent ${agentChan.id}`);
+
+    if (waitingCallers[callerChan.id]) delete waitingCallers[callerChan.id];
+    delete queue.agentDialMap[callerChan.id];
+
+    bridge.on("Destroyed", () => {
+      if (activeCalls[bridge.id]) {
+        delete activeCalls[bridge.id];
+        log(`🗑 Bridge ${bridge.id} destroyed event — cleaned activeCalls`);
+      }
+    });
+
+  } catch (err) {
+    log("Agent Call Error: " + (err.message || err));
+  }
+}
+
+// -----------------------------------------------------
+// HANDLE INCOMING CALLER
 // -----------------------------------------------------
 async function handleIncomingCaller(client, channel) {
+
+  // Register caller immediately
   waitingCallers[channel.id] = {
+    id: channel.id,
     time: Date.now(),
-    number: channel.caller?.number
+    number: channel.caller?.number || null,
+    inBridge: false
   };
-  log(`🆕 Incoming Caller ${channel.id}`);
+  log(`🆕 Caller registered early: ${channel.id}`);
 
-  // Auto timeout 30s (approx 1130s here per your code)
+  // 30-second timeout to auto-hangup unbridged caller AND ringing agents
   setTimeout(async () => {
-    if (!waitingCallers[channel.id]) return;
-    log(`⏳ Timeout → Hangup caller ${channel.id}`);
-    await safeHangup(client, channel.id);
-    const agents = queue.agentDialMap[channel.id] || [];
-    for (const ag of agents) await safeHangup(client, ag);
-    delete waitingCallers[channel.id];
-    delete queue.agentDialMap[channel.id];
-    waitingQueue.removeWaitingCallByUniqueId(channel.id).catch(() => {});
-  }, 1130000);
+    const entry = waitingCallers[channel.id];
+    if (!entry) return;
 
-  // Routing + CDR
+    if (!entry.inBridge) {
+      log(`⏳ Caller ${channel.id} waited 30 seconds → auto-hangup`);
+
+      try {
+        // Hang up caller
+        const ch = await client.channels.get({ channelId: channel.id }).catch(() => null);
+        if (ch) await ch.hangup().catch(() => {});
+
+        // Hang up all agents ringing for this caller
+        const agentChannels = queue.agentDialMap[channel.id] || [];
+        for (const agId of agentChannels) {
+          try {
+            const agChan = await client.channels.get({ channelId: agId }).catch(() => null);
+            if (agChan) {
+              await agChan.hangup().catch(() => {});
+              log(`📴 Hung up ringing agent channel ${agId} (30s timeout)`);
+            }
+          } catch {}
+        }
+
+      } catch (err) {
+        log(`❌ Timeout hangup error: ${err.message || err}`);
+      }
+
+      // Cleanup
+      delete waitingCallers[channel.id];
+      delete queue.agentDialMap[channel.id];
+      waitingQueue.removeWaitingCallByUniqueId(channel.id).catch(() => {});
+    }
+  }, 100000);
+
+  // Original routing & CDR logic
   const did = channel.dialplan?.exten || "unknown";
   const CDRobj = createCDR(channel, did);
-  const router = routingFactory(client, channel, CDRobj, ivr, queue);
+  const routeHandler = routingFactory(client, channel, CDRobj, ivr, queue);
 
   try {
+    log(`Incoming call from ${channel.caller?.number || "unknown"} on DID ${did}`);
     await channel.answer();
     CDRobj.callAnswered();
 
     channel.on("StasisEnd", async (ev) => {
       const cause = ev?.cause || "unknown";
-      log(`Caller End ${channel.id}: ${cause}`);
+      log(`Caller StasisEnd ${channel.id}: ${cause}`);
+
       if (waitingCallers[channel.id]) {
-        const agents = queue.agentDialMap[channel.id] || [];
-        for (const ag of agents) await safeHangup(client, ag);
-        delete waitingCallers[channel.id];
+        const agentChannels = queue.agentDialMap[channel.id] || [];
+        for (const agId of agentChannels) {
+          try {
+            const agChan = await client.channels.get({ channelId: agId }).catch(() => null);
+            if (agChan) await agChan.hangup().catch(() => {});
+          } catch {}
+        }
         delete queue.agentDialMap[channel.id];
+        delete waitingCallers[channel.id];
+
         waitingQueue.removeWaitingCallByUniqueId(channel.id).catch(() => {});
-        log(`🗑 Caller removed from waiting`);
+        log(`🗑 Removed caller ${channel.id} from waiting (StasisEnd)`);
       }
+
+      for (const [bridgeId, call] of Object.entries(activeCalls)) {
+        if (call.caller === channel.id && call.isWaiting) {
+          await waitingQueue.removeWaitingCallByUniqueId(channel.id).catch(() => {});
+        }
+      }
+
       await CDRobj.setEndDetails(cause);
       await CDRobj.saveHangup().catch(() => {});
     });
 
-    const [rows] = await db.query(
+    const [routeRows] = await db.query(
       `SELECT * FROM xpress_routes WHERE did_num=? AND active='Y'`,
       [did]
     );
+    const route = routeRows?.length ? routeRows[0] : null;
 
-    if (!rows.length) {
-      log(`❌ No route for DID ${did}`);
-      await channel.hangup();
+    if (!route) {
+      log(`❌ No route found for DID ${did}`);
+      await channel.play({ media: "sound:invalid" }).catch(() => {});
+      await CDRobj.setEndDetails("undefined");
+      await CDRobj.saveHangup().catch(() => {});
+      await channel.hangup().catch(() => {});
       return;
     }
 
-    await router(rows[0].Application_Type, rows[0].Application_Value);
+    log(`Route = ${route.Application_Type} -> ${route.Application_Value}`);
+    await routeHandler(route.Application_Type, route.Application_Value);
 
   } catch (err) {
-    log(`Incoming error: ${err.message}`);
+    log("Error in handleIncomingCaller: " + (err.message || err));
+    await CDRobj.setEndDetails("error").catch(() => {});
+    await CDRobj.saveHangup().catch(() => {});
     await channel.hangup().catch(() => {});
   }
 }
 
 // -----------------------------------------------------
-// ARI CONNECT
+// CONNECT ARI
 // -----------------------------------------------------
 ari.connect(ARI_URL, ARI_USERNAME, ARI_PASSWORD)
-  .then(async (client) => {
+  .then((client) => {
 
-    // Recover live calls / waiting queue
-    await recoveryService.recover(client);
-
-    // AGENT ANSWERED
-    client.on("ChannelAnswered", async (ev, channel) => {
-      const agentExt = channel.caller?.number;
-      if (agentExt) {
-        await updateAgentStatus(agentExt, "ONCALL").catch(() => {});
-        log(`Agent ${agentExt} ANSWERED → ONCALL`);
-      }
+    client.on("ChannelAnswered", async (event, channel) => {
+      try {
+        const agentExt = channel.caller?.number || null;
+        if (agentExt && !isNaN(agentExt)) {
+          await updateAgentStatus(agentExt, "ONCALL").catch(() => {});
+          log(`📞 ChannelAnswered: Agent ${agentExt} → ONCALL`);
+        }
+      } catch {}
     });
 
-    // HANGUP REQUEST
-    client.on("ChannelHangupRequest", async (ev, channel) => {
+    // Universal hangup handler
+    client.on("ChannelHangupRequest", async (event, channel) => {
       const id = channel.id;
-      let agentExt = null;
-      if (channel.name?.includes("/")) {
-        try { agentExt = channel.name.split("/")[1].split("-")[0]; } catch {}
+
+      // AGENT HANGS UP
+      if (channel.name && channel.name.includes("PJSIP/")) {
+        let ext = null;
+        try {
+          ext = channel.name.split("/")[1].split("-")[0];
+        } catch {}
+
+        if (ext && !isNaN(ext)) {
+          log(`⚠️ Agent ${ext} hung up → disconnect caller`);
+
+          // Waiting caller
+          for (const callerId in waitingCallers) {
+            const entry = waitingCallers[callerId];
+            if (!entry.inBridge) {
+              const ch = await client.channels.get({ channelId: callerId }).catch(() => null);
+              if (ch) await ch.hangup().catch(() => {});
+              delete waitingCallers[callerId];
+              delete queue.agentDialMap[callerId];
+              log(`📴 Immediate hangup: waiting caller ${callerId} (agent ${ext} dropped)`);
+            }
+          }
+
+          // Bridged caller
+          for (const [bridgeId, call] of Object.entries(activeCalls)) {
+            if (call.agents.includes(channel.id)) {
+              const callerChan = await client.channels.get({ channelId: call.caller }).catch(() => null);
+              if (callerChan) await callerChan.hangup().catch(() => {});
+              delete activeCalls[bridgeId];
+              log(`📴 Immediate hangup: bridged caller ${call.caller} (agent ${ext} dropped)`);
+            }
+          }
+        }
       }
 
-      log(`🔔 HangupRequest ${id} ext=${agentExt || "N/A"}`);
-
-      // Caller waiting → kill caller + ringing agents
+      // CALLER HANGUP BEFORE BRIDGE
       if (waitingCallers[id]) {
-        log(`📴 Caller ${id} hung up while waiting`);
-        const agents = queue.agentDialMap[id] || [];
-        for (const ag of agents) await safeHangup(client, ag);
-        delete waitingCallers[id];
+        log(`📴 Caller ${id} hung up early`);
+
+        const agentChannels = queue.agentDialMap[id] || [];
+        for (const agId of agentChannels) {
+          try {
+            const agChan = await client.channels.get({ channelId: agId }).catch(() => null);
+            if (agChan) await agChan.hangup().catch(() => {});
+            log(`📴 Hung up ringing agent channel ${agId} (caller disconnected)`);
+          } catch {}
+        }
+
         delete queue.agentDialMap[id];
-        waitingQueue.removeWaitingCallByUniqueId(id).catch(() => {});
+        delete waitingCallers[id];
         return;
       }
 
-      // Agent hung up while ringing
-      if (agentExt) {
-        log(`⚠ Agent ${agentExt} hung up while ringing`);
-        for (const [callerId, agents] of Object.entries(queue.agentDialMap)) {
-          if (agents.includes(id)) {
-            log(`📴 Killing caller ${callerId}`);
-            await safeHangup(client, callerId);
-            delete waitingCallers[callerId];
-            delete queue.agentDialMap[callerId];
-            waitingQueue.removeWaitingCallByUniqueId(callerId).catch(() => {});
+      // BRIDGE CLEANUP
+      try {
+        let agentExt = null;
+        if (channel.name?.includes("/")) {
+          try { agentExt = channel.name.split("/")[1].split("-")[0]; } catch {}
+        }
+
+        if (agentExt && !isNaN(agentExt)) {
+          log(`🔚 Agent ${agentExt} hung up → WRAPUP`);
+          waitingQueue.removeWaitingCall(agentExt);
+          setTimeout(() => updateAgentStatus(agentExt, "WRAPUP").catch(() => {}), 500);
+        }
+
+        for (const [bridgeId, call] of Object.entries(activeCalls)) {
+          if (call.caller === id || call.agents.includes(id)) {
+            log(`🔔 Hangup detected for ${id} (Bridge ${bridgeId}) → cleanup`);
+
+            const bridge = await client.bridges.get({ bridgeId }).catch(() => null);
+            if (bridge) await bridge.destroy().catch(() => {});
+
+            if (call.caller) {
+              const callerChan = await client.channels.get({ channelId: call.caller }).catch(() => null);
+              if (callerChan) await callerChan.hangup().catch(() => {});
+            }
+
+            for (let ag of call.agents) {
+              const agentChan = await client.channels.get({ channelId: ag }).catch(() => null);
+              if (agentChan) await agentChan.hangup().catch(() => {});
+            }
+
+            delete activeCalls[bridgeId];
             break;
           }
         }
-        safeUpdateAgentWrapup(agentExt);
+      } catch (err) {
+        log(`❌ Hangup error: ${err.message || err}`);
       }
-
-      // Hangup in active bridge
-      const entry = Object.entries(activeCalls).find(([b, c]) =>
-        c.caller === id || c.agents.includes(id)
-      );
-      if (entry) {
-        const [bridgeId, call] = entry;
-        log(`🔻 Hangup inside bridge ${bridgeId}`);
-        const bridge = await client.bridges.get({ bridgeId }).catch(() => null);
-        if (bridge) await bridge.destroy().catch(() => {});
-        delete activeCalls[bridgeId];
-        if (call.caller !== id) await safeHangup(client, call.caller);
-        for (const ag of call.agents) if (ag !== id) await safeHangup(client, ag);
-      }
-
-      // Final agent cleanup
-      if (agentExt) safeUpdateAgentWrapup(agentExt);
     });
 
     // STASIS START
-    client.on("StasisStart", async (ev, channel) => {
-      const args = ev.args || [];
+    client.on("StasisStart", async (event, channel) => {
+      const args = event.args || [];
+
+      console.log(args);
       try {
-        if (args[0] === "agent" || args[0] === "w-agent") {
-          return processAgentLeg(client, channel, args[1], args[2], args[4], args[5]);
+        if (args[0] === "agent") {
+
+          
+          return handleAgentCall(client, channel, args[1], args[2], args[3], args[4]);
         }
         return handleIncomingCaller(client, channel);
       } catch (err) {
-        log(`StasisStart Error: ${err.message}`);
+        log("Error in StasisStart: " + (err.message || err));
       }
     });
 
     client.start(APP_NAME);
-    log("🚀 ARI System RUNNING");
-
-    waitingQueueService(client);
-
+    log("🚀 ARI Callcenter System Running…");
+waitingQueueService(client);
   })
-  .catch(err => console.error("ARI Connect Failed:", err.message));
+  .catch((err) => {
+    console.error("ARI Connect Failed:", err.message || err);
+  });
