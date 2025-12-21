@@ -76,7 +76,7 @@ async function updateAgentStatus(extension, status) {
 async function getAgentStatus(extension) {
   try {
     const [rows] = await db.query(
-      `SELECT status FROM agent_status WHERE extension = ? LIMIT 1`,
+      `SELECT status,agent_id FROM agent_status WHERE extension = ? LIMIT 1`,
       [extension]
     );
 
@@ -88,8 +88,24 @@ async function getAgentStatus(extension) {
     return null;
   }
 }
+async function getAgent(extension) {
+  try {
+    const [rows] = await db.query(
+      `SELECT agent_id FROM agent_status WHERE extension = ? LIMIT 1`,
+      [extension]
+    );
+
+    if (rows.length === 0) return null;
+
+    return rows[0].agent_id; // ✅ correct
+  } catch (err) {
+    console.error(`❌ Failed to fetch agent for extension ${extension}:`, err);
+    return null;
+  }
+}
 
 module.exports = {
   updateAgentStatus,
-  getAgentStatus
+  getAgentStatus,
+  getAgent
 };

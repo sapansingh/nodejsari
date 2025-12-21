@@ -5,6 +5,7 @@ const agentService = require("./agentService");
 const { APP_NAME } = require("./config");
 const { updateAgentStatus } = require("./agentStatus");
 const { originateToAgent } = require("./ariHelper");
+const {insertAgentLogBuffer}=require("./call_info");
 
 const agentDialMap = {};
 

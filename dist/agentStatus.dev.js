@@ -130,7 +130,7 @@ function getAgentStatus(extension) {
         case 0:
           _context3.prev = 0;
           _context3.next = 3;
-          return regeneratorRuntime.awrap(db.query("SELECT status FROM agent_status WHERE extension = ? LIMIT 1", [extension]));
+          return regeneratorRuntime.awrap(db.query("SELECT status,agent_id FROM agent_status WHERE extension = ? LIMIT 1", [extension]));
 
         case 3:
           _ref3 = _context3.sent;
@@ -161,7 +161,48 @@ function getAgentStatus(extension) {
   }, null, null, [[0, 11]]);
 }
 
+function getAgent(extension) {
+  var _ref5, _ref6, rows;
+
+  return regeneratorRuntime.async(function getAgent$(_context4) {
+    while (1) {
+      switch (_context4.prev = _context4.next) {
+        case 0:
+          _context4.prev = 0;
+          _context4.next = 3;
+          return regeneratorRuntime.awrap(db.query("SELECT agent_id FROM agent_status WHERE extension = ? LIMIT 1", [extension]));
+
+        case 3:
+          _ref5 = _context4.sent;
+          _ref6 = _slicedToArray(_ref5, 1);
+          rows = _ref6[0];
+
+          if (!(rows.length === 0)) {
+            _context4.next = 8;
+            break;
+          }
+
+          return _context4.abrupt("return", null);
+
+        case 8:
+          return _context4.abrupt("return", rows[0].agent_id);
+
+        case 11:
+          _context4.prev = 11;
+          _context4.t0 = _context4["catch"](0);
+          console.error("\u274C Failed to fetch agent for extension ".concat(extension, ":"), _context4.t0);
+          return _context4.abrupt("return", null);
+
+        case 15:
+        case "end":
+          return _context4.stop();
+      }
+    }
+  }, null, null, [[0, 11]]);
+}
+
 module.exports = {
   updateAgentStatus: updateAgentStatus,
-  getAgentStatus: getAgentStatus
+  getAgentStatus: getAgentStatus,
+  getAgent: getAgent
 };

@@ -22,20 +22,16 @@ var _require2 = require("./agentStatus"),
     updateAgentStatus = _require2.updateAgentStatus;
 
 var _require3 = require("./ariHelper"),
-    originateToAgent = _require3.originateToAgent; // ------------------------
-// Maps
-// ------------------------
+    originateToAgent = _require3.originateToAgent;
 
+var _require4 = require("./call_info"),
+    insertAgentLogBuffer = _require4.insertAgentLogBuffer;
 
-var agentDialMap = {}; // callerId → [agentChannelIds]
-
-var agentToCallerMap = {}; // agentChannelId → callerId
-
+var agentDialMap = {};
 module.exports = {
   agentDialMap: agentDialMap,
-  agentToCallerMap: agentToCallerMap,
   dialQueueMembers: function dialQueueMembers(queueName, client, channel, CDR) {
-    var _ref, _ref2, agents, _ref3, _ref4, process, agent, processes, originate;
+    var _ref, _ref2, agents, _ref3, _ref4, process, agent, originate;
 
     return regeneratorRuntime.async(function dialQueueMembers$(_context) {
       while (1) {
@@ -89,20 +85,15 @@ module.exports = {
             return regeneratorRuntime.awrap(updateAgentStatus(agent.extension, "RINGING"));
 
           case 21:
-            processes = process[0].queue_assigned_process;
-            console.log("this priocess:-" + processes);
-            _context.next = 25;
-            return regeneratorRuntime.awrap(originateToAgent(client, agent.extension, APP_NAME, "agent,".concat(queueName, ",").concat(channel.id, ",").concat(channel.name, ",").concat(agent.extension, ",").concat(processes), channel.caller.number));
+            _context.next = 23;
+            return regeneratorRuntime.awrap(originateToAgent(client, agent.extension, APP_NAME, "agent,".concat(queueName, ",").concat(channel.id, ",").concat(channel.name, ",").concat(agent.extension), channel.caller.number));
 
-          case 25:
+          case 23:
             originate = _context.sent;
-            // Update bidirectional maps
-            agentDialMap[channel.id] = agentDialMap[channel.id] || [];
-            agentDialMap[channel.id].push(originate.id);
-            agentToCallerMap[originate.id] = channel.id;
+            agentDialMap[channel.id] = [originate.id];
             CDR.endNode("queue");
 
-          case 30:
+          case 26:
           case "end":
             return _context.stop();
         }
